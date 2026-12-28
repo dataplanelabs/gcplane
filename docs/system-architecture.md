@@ -225,7 +225,7 @@ In multi-tenant mode, GCPlane enforces tenant isolation via:
 GoClaw returns `"***"` for sensitive fields. Comparator skips masked fields to avoid false-positive diffs. On update, full key from manifest is always sent.
 
 ### camelCase Manifest Convention
-Manifest uses Kubernetes-style camelCase keys (e.g., `displayName`, `baseUrl`, `apiKey`). Provider implements internal keyconv package to translate camelCase ↔ snake_case for GoClaw API compatibility.
+Manifest uses Kubernetes-style camelCase keys (e.g., `displayName`, `baseUrl`, `apiKey`). Provider implements internal keyconv package to translate camelCase ↔ snake_case for GoClaw API compatibility. Values of `env`, `headers`, `defaultEnv`, `compactionConfig` and `contextPruning` keep their keys as written: the first three are user data, and GoClaw reads the last two in camelCase.
 
 ### Secret Resolution
 Manifest values support `${ENV_VAR}` substitution and `file://path` references. Secrets resolved at reconciliation time, not at load time.

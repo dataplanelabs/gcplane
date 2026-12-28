@@ -18,14 +18,12 @@ func SnakeToCamel(m map[string]any) map[string]any {
 	return transformKeys(m, snakeToCamel)
 }
 
-// passthroughKey reports whether a field's VALUE is a user-defined key/value map
-// (env var names, HTTP header names) whose nested keys are data — not gcplane
-// field names — and must be preserved verbatim. Converting them corrupts the
-// keys: camelToSnake("GH_TOKEN") = "gh_token", which the gh CLI never reads, and
-// likewise mangles MCP header names and workstation defaultEnv keys.
+// passthroughKey reports whether a field's VALUE keeps its keys as written: user data
+// (env var and header names) or a JSON config GoClaw reads with camelCase keys.
 func passthroughKey(k string) bool {
 	switch k {
-	case "env", "encrypted_env", "encryptedEnv", "headers", "defaultEnv", "default_env":
+	case "env", "encrypted_env", "encryptedEnv", "headers", "defaultEnv", "default_env",
+		"compactionConfig", "compaction_config", "contextPruning", "context_pruning":
 		return true
 	}
 	return false
